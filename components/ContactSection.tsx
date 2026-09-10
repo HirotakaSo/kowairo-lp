@@ -67,9 +67,9 @@ export default function ContactSection() {
             <span className="text-teal">お問い合わせ</span>
           </h2>
           <p className="section-subtitle max-w-xl mx-auto">
-            ステーションの規模や状況に合わせて個別にご提案します。
+            現在の記録時間と運用を伺い、貴事業所向けの削減効果を試算します。
             <br />
-            まずはお気軽にご相談ください。通常2営業日以内にご返信します。
+            デモはオンライン・対面どちらでも可能です。通常2営業日以内にご返信します。
           </p>
         </div>
 

@@ -3,12 +3,16 @@ import HeroSection from "@/components/HeroSection";
 import ChallengeSection from "@/components/ChallengeSection";
 import FeaturesSection from "@/components/FeaturesSection";
 import HowItWorksSection from "@/components/HowItWorksSection";
+import DifferenceSection from "@/components/DifferenceSection";
 import ROISection from "@/components/ROISection";
 import TestimonialsSection from "@/components/TestimonialsSection";
+import PricingSection from "@/components/PricingSection";
+import SecuritySection from "@/components/SecuritySection";
+import FounderSection from "@/components/FounderSection";
+import RecognitionSection from "@/components/RecognitionSection";
 import FlowSection from "@/components/FlowSection";
 import FAQSection from "@/components/FAQSection";
 import CTASection from "@/components/CTASection";
-import FounderSection from "@/components/FounderSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 
@@ -43,15 +47,24 @@ export default function Home() {
         <Wave from={CREAM} to={WHITE} />
         <HowItWorksSection />
         <Wave from={WHITE} to={CREAM} />
+        <DifferenceSection />
+        <Wave from={CREAM} to={WHITE} />
         <ROISection />
+        <Wave from={WHITE} to={CREAM} />
         <TestimonialsSection />
+        <Wave from={CREAM} to={WHITE} />
+        <PricingSection />
+        <Wave from={WHITE} to={CREAM} />
+        <SecuritySection />
         <Wave from={CREAM} to={WHITE} />
         <FounderSection />
         <Wave from={WHITE} to={CREAM} />
-        <FlowSection />
+        <RecognitionSection />
         <Wave from={CREAM} to={WHITE} />
+        <FlowSection />
+        <Wave from={WHITE} to={CREAM} />
         <FAQSection />
-        <Wave from={WHITE} to={TEAL} />
+        <Wave from={CREAM} to={TEAL} />
         <CTASection />
         <ContactSection />
       </main>

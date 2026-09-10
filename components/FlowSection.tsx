@@ -1,29 +1,29 @@
 const steps = [
   {
     title: "ヒアリング・デモ",
-    description: "現場の課題や体制をヒアリングし、実際のデモをご覧いただきます。",
+    description: "現在の記録時間と運用を伺い、貴事業所向けの削減効果を試算します。30分のデモで実際の画面と記録生成をご確認いただけます。対面・オンラインどちらでも可。",
     duration: "約30分",
   },
   {
     title: "契約",
-    description: "ご状況に合わせた内容でご提案。納得いただいてから契約いただけます。",
+    description: "月契約・アカウント単位。まず数名分から始められます。ご納得いただいてからのご契約で、最短1日で完了します。",
     duration: "最短1日",
   },
   {
-    title: "即日導入",
-    description: "導入設定はシンプル。既存システムはそのままで、すぐに全スタッフが使い始められます。",
-    duration: "当日〜",
+    title: "アカウント発行",
+    description: "ユーザー情報の受領後、即日発行します。電子カルテ・レセコンの入替は不要です。",
+    duration: "即日",
   },
   {
-    title: "運用サポート",
-    description: "導入後もサポートチームが伴走。使い方のコツや活用方法をお伝えします。",
-    duration: "継続的に",
+    title: "運用開始",
+    description: "最短翌日から利用開始。操作説明を支援し、導入後もチャットでいつでもご質問いただけます。",
+    duration: "最短翌日〜",
   },
 ];
 
 export default function FlowSection() {
   return (
-    <section id="flow" className="section-padding bg-cream">
+    <section id="flow" className="section-padding bg-white">
       <div className="container-narrow">
         <div className="max-w-2xl mb-16">
           <span className="section-label">ONBOARDING</span>
@@ -32,7 +32,7 @@ export default function FlowSection() {
             <span className="text-teal"> 流れ</span>
           </h2>
           <p className="section-subtitle">
-            ヒアリング・デモから即日導入まで。担当者が丁寧にサポートします。
+            ヒアリング・デモから最短翌日の運用開始まで。担当者が丁寧にサポートします。
           </p>
         </div>
 
@@ -44,7 +44,7 @@ export default function FlowSection() {
                 <div className="text-4xl font-black text-teal leading-none">
                   {String(i + 1).padStart(2, "0")}
                 </div>
-                <p className="text-xs text-body mt-2 bg-white rounded-full px-2 py-0.5 inline-block border border-gray-200">{step.duration}</p>
+                <p className="text-xs text-body mt-2 bg-cream rounded-full px-2 py-0.5 inline-block border border-gray-200">{step.duration}</p>
               </div>
               <div className="flex-1 pt-1">
                 <h3 className="text-2xl font-bold text-navy mb-3">{step.title}</h3>

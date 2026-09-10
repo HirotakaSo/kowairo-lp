@@ -15,16 +15,19 @@ export default function CTASection() {
         ref={ref as React.RefObject<HTMLDivElement>}
         className={`container-narrow relative z-10 text-center transition-all duration-700 ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
       >
+        <p className="text-white/70 text-sm font-bold tracking-widest mb-4">NEXT STEP</p>
         <h2 className="text-3xl md:text-5xl font-black text-white leading-tight mb-6">
-          まずは、
+          まずは少人数で、
           <br />
-          導入相談から始めましょう。
+          1か月試してみませんか？
         </h2>
 
         <p className="text-white/80 text-lg leading-relaxed mb-10 max-w-2xl mx-auto">
-          電子カルテの入れ替えは不要。既存システムはそのまま。
+          現在の記録時間と運用を伺い、貴事業所向けの削減効果を試算します。
           <br />
-          ステーションの規模・状況に合わせて個別にご提案します。
+          30分のデモで、実際の画面と記録生成をご確認いただけます。
+          <br />
+          オンライン・対面のどちらでもご案内可能です。
         </p>
 
         {/* Scroll hint */}
@@ -37,7 +40,7 @@ export default function CTASection() {
 
         {/* Reassurance points */}
         <div className="flex flex-wrap justify-center gap-6 text-white/70 text-sm">
-          {["導入費用0円", "既存システムはそのまま", "即日導入可能", "手厚い運用サポート"].map((point) => (
+          {["月契約・少人数から", "既存システムはそのまま", "即日アカウント発行", "操作説明を支援"].map((point) => (
             <div key={point} className="flex items-center gap-1.5">
               <div className="w-1.5 h-1.5 rounded-full bg-yellow-300" />
               {point}

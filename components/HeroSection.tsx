@@ -22,24 +22,24 @@ export default function HeroSection() {
         {/* Tag */}
         <div className={item()} style={style(100)}>
           <div className="inline-flex items-center bg-teal/10 text-teal font-bold text-sm px-4 py-2 rounded-full w-fit mb-8">
-            医師開発 · 訪問看護専用 AI音声アシスタント
+            現役医師が開発 · 在宅医療のAIインフラ
           </div>
         </div>
 
         {/* Main headline */}
-        <h1 className="text-4xl md:text-5xl lg:text-[3.5rem] font-black text-navy leading-[1.2] mb-6">
+        <h1 className="text-4xl md:text-5xl lg:text-[2.9rem] xl:text-[3.25rem] 2xl:text-[3.5rem] font-black text-navy leading-[1.2] mb-6">
           <span className={`block ${item()}`} style={style(250)}>
             話すだけで、
           </span>
           <span className={`block ${item()}`} style={style(420)}>
-            <span className="text-teal">記録が完成</span>する。
+            <span className="text-teal">記録から共有まで</span>終わる。
           </span>
         </h1>
 
         <div className={item()} style={style(580)}>
           <p className="text-body text-lg md:text-xl leading-relaxed mb-10 max-w-lg">
-            訪問中の会話をアプリで録音するだけ。<br />
-            AIが自動で訪問看護記録・報告書・サマリを下書き。<br />
+            訪問中にiPad・iPhoneで録音するだけ。<br />
+            指示書やフェイスシートを読み込んだAIが、医療者の思考回路でSOAP記録と医師・ケアマネ向けの報告書を生成。<br />
             今の電子カルテはそのままで使えます。
           </p>
         </div>
@@ -48,11 +48,11 @@ export default function HeroSection() {
         <div className={`flex flex-col sm:flex-row gap-4 mb-12 ${item()}`} style={style(720)}>
           <a href="#contact" className="btn-primary gap-2">
             <MessageCircle size={18} />
-            導入相談する
+            デモ・導入相談する
           </a>
           <a href="#testimonials" className="btn-secondary gap-2">
             <BookOpen size={18} />
-            事例を見る
+            導入事例を見る
           </a>
         </div>
 
@@ -64,26 +64,32 @@ export default function HeroSection() {
           </div>
           <div className="w-px bg-gray-200" />
           <div>
-            <p className="text-5xl font-black text-coral leading-none">¥<span>48,000</span></p>
-            <p className="text-body text-sm mt-1">節約効果/月・1名</p>
+            <p className="text-5xl font-black text-coral leading-none">
+              15<span className="text-xl">分</span>
+              <span className="text-2xl text-gray-300 font-light mx-1">→</span>
+              3<span className="text-xl">分</span>
+            </p>
+            <p className="text-body text-sm mt-1">記録時間 / 1件あたり</p>
           </div>
           <div className="w-px bg-gray-200" />
           <div>
-            <p className="text-5xl font-black text-mustard leading-none">即<span className="text-xl">日</span></p>
-            <p className="text-body text-sm mt-1">導入可能</p>
+            <p className="text-5xl font-black text-mustard leading-none">
+              <span className="text-2xl">¥</span>4,000
+            </p>
+            <p className="text-body text-sm mt-1">1アカウント・月（税別）</p>
           </div>
         </div>
         <p className={`text-xs text-body/60 mt-5 ${item()}`} style={style(1000)}>
-          代表取締役医師 宗 大貴 監修 — 訪問看護の現場から生まれたツール
+          株式会社医伝士 代表取締役・医師 宗 大貴 — 訪問診療の現場から生まれたプロダクト
         </p>
         <p className={`text-xs text-body/40 mt-1 ${item()}`} style={style(1100)}>
-          ※当社PoC実績（n=20人、3ヶ月）
+          ※2026年1月以降の導入先実績（処理記録5,020件）。1件あたりの時間は各事業所管理者の実感値。
         </p>
 
       </div>
 
       {/* Mobile photo collage + mockup - スマホのみ表示 */}
-      <div className="lg:hidden w-full bg-navy relative overflow-hidden" style={{ height: 320 }}>
+      <div className="lg:hidden w-full bg-navy relative overflow-hidden" style={{ height: 340 }}>
         {[
           { src: "/images/nurse-visit.jpg", style: { top: "-10%", left: "-5%",  width: 155, height: 107, rotate: "-7deg"  } },
           { src: "/images/visit-1.jpg",     style: { top: "-8%",  right: "-4%", width: 145, height: 100, rotate: "9deg"   } },
@@ -116,10 +122,10 @@ export default function HeroSection() {
           style={{ transitionDelay: "800ms" }}
         >
           <Image
-            src="/images/app-mockup-transparent.png"
-            alt="kowairoアプリ画面"
-            width={220}
-            height={260}
+            src="/images/app/devices-mockup.png"
+            alt="kowairoアプリ画面（iPad・iPhone）"
+            width={280}
+            height={295}
             className="object-contain drop-shadow-2xl"
             priority
           />
@@ -164,14 +170,14 @@ export default function HeroSection() {
 
         {/* Centered mockup on top */}
         <div
-          className={`relative z-20 transition-all duration-1000 ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
+          className={`relative z-20 px-8 transition-all duration-1000 ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
           style={{ transitionDelay: "800ms" }}
         >
           <Image
-            src="/images/app-mockup-transparent.png"
-            alt="kowairoアプリ画面"
-            width={420}
-            height={490}
+            src="/images/app/devices-mockup.png"
+            alt="kowairoアプリ画面（iPad・iPhone）"
+            width={520}
+            height={548}
             className="object-contain drop-shadow-2xl"
             priority
           />

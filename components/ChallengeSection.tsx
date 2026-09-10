@@ -4,30 +4,42 @@ import { useInView } from "@/app/hooks/useInView";
 const challenges = [
   {
     num: "01",
-    title: "帰宅後の記録に30分〜1時間かかっている",
+    tag: "時間圧迫",
+    title: "記録のための時間",
     description:
-      "訪問中は患者さんに集中できても、帰宅後の入力・月末のサマリ・報告書作成で毎日時間が消費されます。\n深夜まで記録が終わらない日も珍しくありません。",
+      "訪問後にまとめて記録。2〜3時間かかり、昼休憩も取れない。",
     accentColor: "#E5876B",
   },
   {
     num: "02",
-    title: "忙しくて「前回と同じ」でコピペしてしまう",
+    tag: "記憶頼り",
+    title: "情報の抜け漏れ",
     description:
-      "時間が足りず、記録が形式化しがちです。患者さんの小さな変化を書き残せず、ケアの質が知らないうちに低下していきます。",
+      "数件前の訪問は記憶が曖昧。本人の希望や迷いを取りこぼす。",
     accentColor: "#D4A03B",
   },
   {
     num: "03",
-    title: "ケアマネへの報告がどうしても遅れてしまう",
+    tag: "質の属人化",
+    title: "記録のばらつき",
     description:
-      "タイムリーな報告の大切さはわかっていても、記録作業に追われて連携が後手になりがちです。質の高い報告書が紹介増加につながる時代です。",
+      "コピペで簡素化。書き方も量も、人ごとに違う。",
     accentColor: "#4A90D9",
+  },
+  {
+    num: "04",
+    tag: "連携の負荷",
+    title: "二重・三重入力",
+    description:
+      "カルテに加えて、連携ツールにも同じ内容を転記する。",
+    accentColor: "#1F2A44",
   },
 ];
 
 export default function ChallengeSection() {
   const { ref: headRef, inView: headIn } = useInView();
   const { ref: listRef, inView: listIn } = useInView();
+  const { ref: bridgeRef, inView: bridgeIn } = useInView();
 
   return (
     <section id="challenge" className="section-padding bg-white">
@@ -36,29 +48,30 @@ export default function ChallengeSection() {
           ref={headRef as React.RefObject<HTMLDivElement>}
           className={`mb-16 transition-all duration-700 ${headIn ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
         >
-          <span className="section-label">CHALLENGE</span>
+          <span className="section-label">ISSUE</span>
           <h2 className="section-title">
-            現場が疲弊する、<span className="text-coral">本当の理由</span>
+            記録の負担が、<br className="md:hidden" />
+            <span className="text-coral">訪問看護の現場を圧迫</span>している
           </h2>
-          <p className="section-subtitle">
-            「人手が足りない」だけではありません。記録業務が生み出す見えないコストが、スタッフと経営の両方を圧迫しています。
+          <p className="section-subtitle max-w-2xl">
+            診療報酬は時間単位。記録は訪問時間の外に押し出され、残業になります。
           </p>
         </div>
 
         <div
           ref={listRef as React.RefObject<HTMLDivElement>}
-          className="space-y-0 divide-y divide-gray-100"
+          className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-2"
         >
           {challenges.map((item, i) => (
             <div
               key={item.title}
-              className={`flex flex-col md:flex-row items-start gap-8 py-10 transition-all duration-700 ${listIn ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
+              className={`flex items-start gap-6 py-8 border-t border-gray-100 transition-all duration-700 ${listIn ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
               style={{ transitionDelay: `${i * 120}ms` }}
             >
               {/* Large number */}
-              <div className="flex-shrink-0 w-20">
+              <div className="flex-shrink-0 w-16">
                 <span
-                  className="text-7xl font-black leading-none"
+                  className="text-6xl font-black leading-none"
                   style={{ color: item.accentColor, opacity: 0.25 }}
                 >
                   {item.num}
@@ -66,25 +79,33 @@ export default function ChallengeSection() {
               </div>
 
               {/* Content */}
-              <div className="flex-1 pt-2">
-                <div
-                  className="w-6 h-0.5 mb-4"
+              <div className="flex-1 pt-1">
+                <span
+                  className="inline-block text-xs font-bold text-white px-2.5 py-1 rounded-full mb-3"
                   style={{ backgroundColor: item.accentColor }}
-                />
-                <h3 className="text-2xl font-black text-navy mb-3">{item.title}</h3>
-                <p className="text-body leading-relaxed whitespace-pre-line">{item.description}</p>
+                >
+                  {item.tag}
+                </span>
+                <h3 className="text-2xl font-black text-navy mb-2">{item.title}</h3>
+                <p className="text-body leading-relaxed">{item.description}</p>
               </div>
             </div>
           ))}
         </div>
 
         {/* Bridge */}
-        <div className="mt-10 flex items-center gap-4">
-          <div className="flex-1 h-px bg-gray-200" />
-          <div className="flex items-center gap-2 text-teal font-black text-2xl whitespace-nowrap">
-            kowairoが解決します
+        <div
+          ref={bridgeRef as React.RefObject<HTMLDivElement>}
+          className={`mt-12 bg-cream rounded-2xl px-8 py-8 md:px-12 flex flex-col md:flex-row md:items-center gap-6 transition-all duration-700 ${bridgeIn ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
+        >
+          <p className="flex-1 text-navy font-bold text-lg leading-relaxed">
+            時間がないから記録を後回しにし、質が落ちてまた時間を奪われる。
+            <br className="hidden md:block" />
+            この悪循環が、構造的に回っています。
+          </p>
+          <div className="flex-shrink-0 text-teal font-black text-2xl whitespace-nowrap">
+            kowairoが断ち切ります
           </div>
-          <div className="flex-1 h-px bg-gray-200" />
         </div>
       </div>
     </section>

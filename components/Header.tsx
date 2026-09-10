@@ -4,9 +4,11 @@ import Image from "next/image";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
-  { label: "特徴", href: "#features" },
+  { label: "サービス", href: "#features" },
   { label: "使い方", href: "#how-it-works" },
   { label: "導入効果", href: "#roi" },
+  { label: "導入事例", href: "#testimonials" },
+  { label: "料金", href: "#pricing" },
   { label: "よくある質問", href: "#faq" },
   { label: "お問い合わせ", href: "#contact" },
 ];
@@ -33,7 +35,7 @@ export default function Header() {
             className="object-contain"
           />
         </a>
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden md:flex items-center gap-6">
           {navLinks.map((link) => (
             <a
               key={link.href}
@@ -48,7 +50,7 @@ export default function Header() {
           href="#contact"
           className="hidden md:inline-flex items-center bg-teal text-white font-bold px-5 py-2.5 rounded-lg text-sm hover:bg-teal-dark transition-colors"
         >
-          導入相談する
+          デモ・導入相談する
         </a>
         <button
           className="md:hidden p-2 text-navy"
@@ -75,7 +77,7 @@ export default function Header() {
             className="block bg-teal text-white font-bold px-5 py-3 rounded-lg text-center hover:bg-teal-dark transition-colors mt-2"
             onClick={() => setIsOpen(false)}
           >
-            導入相談する
+            デモ・導入相談する
           </a>
         </div>
       )}

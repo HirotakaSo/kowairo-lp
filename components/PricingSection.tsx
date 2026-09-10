@@ -1,40 +1,33 @@
 "use client";
-import { Check } from "lucide-react";
+import { CalendarCheck, Users, Database, Zap } from "lucide-react";
 import { useInView } from "@/app/hooks/useInView";
 
-const plans = [
+const conditions = [
   {
-    name: "スターター",
-    capacity: "〜5名まで",
-    price: "19,800",
-    description: "小規模ステーション向け",
-    features: ["常勤換算5名まで", "利用時間無制限", "訪問看護記録自動生成", "月末サマリ自動生成", "メールサポート"],
-    highlighted: false,
-    color: "#4A90D9",
+    icon: CalendarCheck,
+    title: "月契約",
+    description: "年間拘束なし。いつでも解約できます。",
   },
   {
-    name: "スタンダード",
-    capacity: "〜15名まで",
-    price: "29,800",
-    description: "中規模ステーションに最適",
-    features: ["常勤換算15名まで", "利用時間無制限", "訪問看護記録自動生成", "月末サマリ自動生成", "カンファレンス資料対応", "優先サポート"],
-    highlighted: true,
-    color: "#4A90D9",
+    icon: Users,
+    title: "少数から開始",
+    description: "数名で始めて、あとから追加できます。",
   },
   {
-    name: "エンタープライズ",
-    capacity: "15名以上",
-    price: null,
-    description: "大規模・多拠点ステーション向け",
-    features: ["常勤換算15名以上", "利用時間無制限", "全機能利用可能", "専任サポート担当", "カスタマイズ対応", "SLA保証"],
-    highlighted: false,
-    color: "#D4A03B",
+    icon: Database,
+    title: "既存システムのまま",
+    description: "電子カルテ・レセコンの入替は不要です。",
+  },
+  {
+    icon: Zap,
+    title: "即日アカウント発行",
+    description: "ユーザー情報の受領後、すぐに発行します。",
   },
 ];
 
 export default function PricingSection() {
   const { ref: headRef, inView: headIn } = useInView();
-  const { ref: cardsRef, inView: cardsIn } = useInView();
+  const { ref: bodyRef, inView: bodyIn } = useInView();
 
   return (
     <section id="pricing" className="section-padding bg-white">
@@ -43,87 +36,67 @@ export default function PricingSection() {
           ref={headRef as React.RefObject<HTMLDivElement>}
           className={`text-center mb-16 transition-all duration-700 ${headIn ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
         >
-          <span className="section-label">PRICING</span>
+          <span className="section-label">PRICE & CONTRACT</span>
           <h2 className="section-title">
-            シンプルな
-            <span className="text-teal"> 料金プラン</span>
+            料金と、
+            <span className="text-teal">小さく始められる</span>契約条件
           </h2>
           <p className="section-subtitle max-w-xl mx-auto">
-            年契約・税抜・利用時間無制限の定額制。
-            <br />
-            スタッフが増えても安心の価格体系です。
+            アカウント単位の月額制です。まず数名で試し、合えば広げていただけます。
           </p>
         </div>
 
         <div
-          ref={cardsRef as React.RefObject<HTMLDivElement>}
-          className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch"
+          ref={bodyRef as React.RefObject<HTMLDivElement>}
+          className={`grid grid-cols-1 lg:grid-cols-5 gap-6 transition-all duration-700 ${bodyIn ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
         >
-          {plans.map((plan, i) => (
-            <div
-              key={plan.name}
-              className={`rounded-2xl overflow-hidden border-2 flex flex-col transition-all duration-700 ${
-                plan.highlighted
-                  ? "border-teal shadow-2xl shadow-teal/20"
-                  : "border-gray-100 shadow-sm"
-              } ${cardsIn ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
-              style={{ transitionDelay: `${i * 120}ms` }}
-            >
-              {/* Header */}
-              <div className={`px-8 py-6 ${plan.highlighted ? "bg-teal text-white" : "bg-gray-50 text-navy"}`}>
-                {plan.highlighted && (
-                  <div className="inline-block bg-white/20 text-white text-xs font-bold px-3 py-1 rounded-full mb-3">
-                    おすすめ
-                  </div>
-                )}
-                <h3 className="text-xl font-black mb-1">{plan.name}</h3>
-                <p className={`text-sm mb-4 ${plan.highlighted ? "text-white/80" : "text-body"}`}>
-                  {plan.description}
-                </p>
-                {plan.price ? (
-                  <div className="flex items-end gap-1">
-                    <span className={`text-4xl font-black ${plan.highlighted ? "text-white" : "text-navy"}`}>
-                      ¥{plan.price}
-                    </span>
-                    <span className={`text-sm mb-1 ${plan.highlighted ? "text-white/70" : "text-body"}`}>
-                      /月（税抜）
-                    </span>
-                  </div>
-                ) : (
-                  <div className="text-3xl font-black">お見積り</div>
-                )}
-                <p className={`text-sm mt-2 font-medium ${plan.highlighted ? "text-white/70" : "text-body"}`}>
-                  {plan.capacity}
-                </p>
+          {/* Price card */}
+          <div className="lg:col-span-2 rounded-2xl overflow-hidden border-2 border-teal shadow-2xl shadow-teal/20 flex flex-col">
+            <div className="bg-teal text-white px-8 py-8">
+              <p className="text-white/80 text-sm font-medium mb-3">ご利用料金</p>
+              <div className="flex items-end gap-2">
+                <span className="text-6xl font-black leading-none">4,000</span>
+                <span className="text-xl font-bold mb-1">円</span>
               </div>
-
-              {/* Features */}
-              <div className="bg-white px-8 py-6 flex flex-col flex-1">
-                <ul className="space-y-3 mb-8 flex-1">
-                  {plan.features.map((f) => (
-                    <li key={f} className="flex items-center gap-3 text-body text-sm">
-                      <Check size={16} className="text-teal flex-shrink-0" />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-                <a
-                  href="#trial"
-                  className={`block text-center font-bold py-3 px-6 rounded-xl text-sm transition-colors ${
-                    plan.highlighted
-                      ? "bg-teal text-white hover:bg-teal-dark"
-                      : "border-2 border-teal text-teal hover:bg-teal hover:text-white"
-                  }`}
-                >
-                  {plan.price ? "無料トライアルを始める" : "お問い合わせ"}
-                </a>
-              </div>
+              <p className="text-white/80 text-sm mt-3">1アカウントあたり／月（税別）</p>
             </div>
-          ))}
+            <div className="bg-white px-8 py-6 flex flex-col flex-1">
+              <p className="text-navy font-bold mb-1">例：看護師5名なら 月20,000円</p>
+              <p className="text-body text-sm mb-6">規模による単価の変動はありません。初期費用もかかりません。</p>
+              <a
+                href="#contact"
+                className="mt-auto block text-center font-bold py-3 px-6 rounded-xl text-sm bg-teal text-white hover:bg-teal-dark transition-colors"
+              >
+                デモ・導入相談する
+              </a>
+            </div>
+          </div>
+
+          {/* Conditions */}
+          <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {conditions.map((c, i) => {
+              const Icon = c.icon;
+              return (
+                <div
+                  key={c.title}
+                  className="bg-cream rounded-2xl border border-gray-100 p-6 flex flex-col"
+                >
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="w-11 h-11 rounded-full bg-white border border-gray-100 flex items-center justify-center text-teal">
+                      <Icon size={20} />
+                    </div>
+                    <span className="text-3xl font-black text-teal/25 leading-none">{i + 1}</span>
+                  </div>
+                  <h3 className="text-lg font-black text-navy mb-1">{c.title}</h3>
+                  <p className="text-body text-sm leading-relaxed">{c.description}</p>
+                </div>
+              );
+            })}
+          </div>
         </div>
 
-        <p className="text-center text-body text-sm mt-8">
-          ※ 年契約・税抜表示。2週間の無料トライアルをご利用いただけます。
+        <p className="text-center text-body/60 text-xs mt-8">
+          ※料金は2026年9月時点。導入補助金の活用実績もあります。詳細はお問い合わせください。
         </p>
       </div>
     </section>
